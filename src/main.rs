@@ -37,7 +37,6 @@ use crate::security::pow_token::PowToken;
 
 const POW_COOKIE_NAME: &str = "fantasma0_verified";
 const JS_ENABLED_COOKIE_NAME: &str = "fantasma0_js_ok";
-type HmacSha256 = hmac::Hmac<sha2::Sha256>;
 
 //TODO
 const RATE_LIMIT_WINDOW_MINUTES: u64 = 999;
@@ -1172,9 +1171,9 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let waf_metrics = app_state.waf_metrics.clone();
     let (waf_routes, listen_interface) = match config::CONFIG.server.operation_mode {
         config::OperationMode::ValidationWithProxy => {
-            (build_validation_with_proxy_router(), "0.0.0.0")
+            (build_validation_with_proxy_router(), "[::]")
         }
-        config::OperationMode::Validation => (build_validation_router(), "127.0.0.1"),
+        config::OperationMode::Validation => (build_validation_router(), "[::1]"),
     };
 
     let additional_routes = Router::new()
