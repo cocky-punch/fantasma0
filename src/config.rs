@@ -100,14 +100,14 @@ fn load_config<P: AsRef<Path>>(path: P) -> anyhow::Result<Config> {
     Ok(config)
 }
 
-pub static CONFIG: Lazy<Arc<Config>> = Lazy::new(|| {
-    //let cfg = load_config("config.toml").expect("failed to load config");
-    //DEBUG
-    let cfg = load_config("config.toml").unwrap_or_else(|e| {
-        eprintln!("ERROR loading config: {}", e);
-        eprintln!("Current dir: {:?}", std::env::current_dir());
-        panic!("Config load failed");
-    });
-
-    Arc::new(cfg)
+pub static CONFIG: Lazy<Config> = Lazy::new(|| {
+    match load_config("config.toml") {
+        Ok(config) => config,
+        Err(error) => {
+            eprintln!("Failed to load config.toml");
+            eprintln!("{error}");
+            eprintln!("Current directory: {:?}", std::env::current_dir());
+            std::process::exit(1);
+        }
+    }
 });
