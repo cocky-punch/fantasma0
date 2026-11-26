@@ -26,3 +26,8 @@ config.toml
 *.sqlite
 *.db
 *.sqlite-*
+
+
+# configuration
+/config/config.local.toml
+/config/config.*.toml
